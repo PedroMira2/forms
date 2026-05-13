@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baile de Finalistas 🎓</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --deep: #0D0D1A;
+    --deep2: #13132A;
+    --card: rgba(255,255,255,0.04);
+    --card-border: rgba(201,168,76,0.25);
+    --text: #F0EDE8;
+    --muted: rgba(240,237,232,0.55);
+    --accent: #7C6FCD;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--deep);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Starfield background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(124,111,205,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(201,168,76,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 30% at 20% 60%, rgba(124,111,205,0.1) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Decorative stars */
+  .stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--gold-light);
+    animation: twinkle var(--d, 3s) ease-in-out infinite;
+    opacity: 0;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.6); }
+    50% { opacity: var(--o, 0.7); transform: scale(1); }
+  }
+
+  .page-wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 60px 24px 80px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 52px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .cap-icon {
+    font-size: 3.2rem;
+    display: block;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 0 20px rgba(201,168,76,0.6));
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, #fff8e0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+
+  .subtitle-line {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 18px auto 22px;
+  }
+
+  .intro-text {
+    font-size: 0.97rem;
+    color: var(--muted);
+    line-height: 1.75;
+    max-width: 520px;
+    margin: 0 auto 10px;
+  }
+  .intro-text strong {
+    color: var(--gold-light);
+    font-weight: 500;
+  }
+
+  /* Card sections */
+  .form-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 32px 28px;
+    margin-bottom: 22px;
+    backdrop-filter: blur(12px);
+    animation: fadeUp 0.8s ease both;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .form-card:hover {
+    border-color: rgba(201,168,76,0.5);
+    box-shadow: 0 8px 40px rgba(201,168,76,0.08);
+  }
+  .form-card:nth-child(2) { animation-delay: 0.1s; }
+  .form-card:nth-child(3) { animation-delay: 0.2s; }
+  .form-card:nth-child(4) { animation-delay: 0.3s; }
+  .form-card:nth-child(5) { animation-delay: 0.4s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--accent));
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+
+  .section-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-icon { font-size: 1.1rem; }
+
+  .required-badge {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 500;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 30px;
+    padding: 2px 8px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-left: auto;
+  }
+
+  /* Text input */
+  .text-input {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1.5px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 14px 18px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    margin-top: 16px;
+    transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+    outline: none;
+  }
+  .text-input::placeholder { color: rgba(240,237,232,0.3); }
+  .text-input:focus {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.06);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.12);
+  }
+
+  /* Radio options */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .option-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    cursor: pointer;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.03);
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .option-label::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(201,168,76,0.06), transparent);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .option-label:hover {
+    border-color: rgba(201,168,76,0.35);
+    background: rgba(201,168,76,0.04);
+  }
+  .option-label:hover::before { opacity: 1; }
+
+  .option-label input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    border-radius: 50%;
+    border: 2px solid rgba(201,168,76,0.4);
+    margin-top: 1px;
+    position: relative;
+    transition: all 0.25s;
+    cursor: pointer;
+  }
+  .option-label input[type="radio"]:checked {
+    border-color: var(--gold);
+    background: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.2), inset 0 0 0 4px var(--deep2);
+  }
+  .option-label:has(input:checked) {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.08);
+  }
+
+  .option-text {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--text);
+    padding-top: 1px;
+  }
+
+  /* Submit button */
+  .submit-wrap {
+    text-align: center;
+    margin-top: 36px;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+
+  .submit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--gold) 0%, #b8902f 100%);
+    color: var(--deep);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    border: none;
+    border-radius: 50px;
+    padding: 16px 40px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.3s;
+    box-shadow: 0 4px 24px rgba(201,168,76,0.35);
+  }
+  .submit-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 36px rgba(201,168,76,0.5);
+  }
+  .submit-btn:hover::before { opacity: 1; }
+  .submit-btn:active { transform: translateY(0); }
+
+  /* Success state */
+  .success-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(13,13,26,0.97);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+    animation: fadeIn 0.5s ease;
+  }
+  .success-overlay.show { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .success-icon {
+    font-size: 5rem;
+    animation: pop 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  @keyframes pop {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .success-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--gold-light);
+  }
+  .success-msg { color: var(--muted); font-size: 1rem; max-width: 340px; line-height: 1.6; }
+
+  /* Error message */
+  .error-msg {
+    display: none;
+    color: #ff7070;
+    font-size: 0.82rem;
+    margin-top: 8px;
+    padding: 8px 14px;
+    background: rgba(255,80,80,0.08);
+    border-radius: 8px;
+    border-left: 3px solid #ff7070;
+  }
+  .error-msg.show { display: block; }
+
+  .footer-note {
+    text-align: center;
+    font-size: 0.78rem;
+    color: rgba(240,237,232,0.25);
+    margin-top: 40px;
+  }
+
+  /* Divider */
+  .card-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.2), transparent);
+    margin: 16px 0 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars -->
+<div class="stars" id="stars"></div>
+
+<!-- Success overlay -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-icon">🎓</div>
+  <div class="success-title">Resposta Enviada!</div>
+  <div class="success-msg">Obrigado pela tua opinião. Juntos vamos fazer do Baile de Finalistas um momento inesquecível! ✨</div>
+</div>
+
+<div class="page-wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <span class="cap-icon">👩‍🎓</span>
+    <h1>Baile de Finalistas</h1>
+    <div class="subtitle-line"></div>
+  </div>
+
+  <form id="surveyForm" action="https://formspree.io/f/mgodqnwy" method="POST" novalidate>
+
+    <!-- Q1: Nome e equipa -->
+    <div class="form-card">
+      <div class="section-label">
+        <span class="section-icon">✍️</span>
+        Nome e Equipa
+        <span class="required-badge">Obrigatório</span>
+      </div>
+      <div class="card-divider"></div>
+      <input
+        class="text-input"
+        type="text"
+        name="nome_equipa"
+        placeholder="Ex: Maria Silva — Turma A"
+        autocomplete="name"
+        id="nomeInput"
+      />
+      <div class="error-msg" id="nomeError">Por favor, preenche o teu nome e equipa.</div>
+    </div>
+
+    <!-- Q2: Formato do jantar -->
+    <div class="form-card">
+      <div class="section-label">
+        <span class="section-icon">🍽️</span>
+        Formato do Jantar de Finalistas
+        <span class="required-badge">Obrigatório</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="options-list" id="q2">
+        <label class="option-label">
+          <input type="radio" name="formato_jantar" value="Jantar formal num restaurante/hotel (tudo incluído, preços variados)">
+          <span class="option-text">🏨 Jantar formal num restaurante/hotel — com tudo incluído, preços variados</span>
+        </label>
+        <label class="option-label">
+          <input type="radio" name="formato_jantar" value="Jantar informal com o grupo de amigos próximos num local à parte">
+          <span class="option-text">🫂 Jantar informal apenas com o grupo de amigos mais próximos, num local à parte</span>
+        </label>
+        <label class="option-label">
+          <input type="radio" name="formato_jantar" value="Não tenho interesse em participar no jantar">
+          <span class="option-text">🚫 Não tenho interesse em participar no jantar</span>
+        </label>
+      </div>
+      <div class="error-msg" id="q2Error">Por favor, escolhe uma opção.</div>
+    </div>
+
+    <!-- Q3: Local do jantar -->
+    <div class="form-card">
+      <div class="section-label">
+        <span class="section-icon">📍</span>
+        Local do Jantar
+        <span class="required-badge">Obrigatório</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="options-list" id="q3">
+        <label class="option-label">
+          <input type="radio" name="local_jantar" value="Restaurante local (mais acessível e prático)">
+          <span class="option-text">🍴 Restaurante local — mais acessível e prático</span>
+        </label>
+        <label class="option-label">
+          <input type="radio" name="local_jantar" value="Hotel (ambiente sofisticado/formal, mas geralmente com mais custos)">
+          <span class="option-text">🌟 Hotel — ambiente mais sofisticado e formal, mas geralmente com mais custos</span>
+        </label>
+        <label class="option-label">
+          <input type="radio" name="local_jantar" value="Um lugar à parte (estarei num jantar com amigos)">
+          <span class="option-text">✨ Um lugar à parte — estarei num jantar com amigos próximos</span>
+        </label>
+        <label class="option-label">
+          <input type="radio" name="local_jantar" value="Não quero jantar">
+          <span class="option-text">🚫 Não quero jantar</span>
+        </label>
+      </div>
+      <div class="error-msg" id="q3Error">Por favor, escolhe uma opção.</div>
+    </div>
+
+    <!-- Q3b: Local se jantar for conjunto -->
+    <div class="form-card">
+      <div class="section-label">
+        <span class="section-icon">🏛️</span>
+        Se o jantar em turmas for junto, que local indicarias?
+      </div>
+      <div class="card-divider"></div>
+      <input
+        class="text-input"
+        type="text"
+        name="local_sugerido_turmas"
+        placeholder="Ex: Restaurante X, Hotel Y, Quinta Z..."
+      />
+    </div>
+
+    <!-- Q4: Cerimónia de formatura -->
+    <div class="form-card">
+      <div class="section-label">
+        <span class="section-icon">🎓</span>
+        Cerimónia de Formatura — Entrega de Diplomas
+        <span class="required-badge">Obrigatório</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="options-list" id="q4">
+        <label class="option-label">
+          <input type="radio" name="cerimonia_formatura" value="Opção Económica: na própria escola, certificados engraçados, sessão de fotos simples e convívio informal (Custo quase 0)">
+          <span class="option-text">💛 <strong>Opção Económica (custo quase 0)</strong> — Realizada na própria escola, com certificados engraçados, sessão de fotos simples e convívio informal</span>
+        </label>
+        <label class="option-label">
+          <input type="radio" name="cerimonia_formatura" value="Opção com mais custo: incluída no local do jantar, com mais produção">
+          <span class="option-text">💎 <strong>Opção com mais custo</strong> — Incluída no local do jantar, com uma produção maior</span>
+        </label>
+        <label class="option-label">
+          <input type="radio" name="cerimonia_formatura" value="Não quero participar na cerimónia">
+          <span class="option-text">🚫 Não quero participar na cerimónia</span>
+        </label>
+      </div>
+      <div class="error-msg" id="q4Error">Por favor, escolhe uma opção.</div>
+    </div>
+
+    <!-- Submit -->
+    <div class="submit-wrap">
+      <button type="submit" class="submit-btn" id="submitBtn">
+        <span>Enviar Resposta</span>
+        <span>🎓</span>
+      </button>
+    </div>
+
+  </form>
+
+  <div class="footer-note">Baile de Finalistas · pedroh.novaesmira@gmail.com</div>
+
+</div>
+
+<script>
+  // Generate stars
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 60; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    s.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      --d:${(Math.random()*4+2).toFixed(1)}s;
+      --o:${(Math.random()*0.5+0.3).toFixed(2)};
+      animation-delay:${(Math.random()*5).toFixed(1)}s;
+    `;
+    starsEl.appendChild(s);
+  }
+
+  // Form submission
+  const form = document.getElementById('surveyForm');
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    // Validate
+    let valid = true;
+
+    const nome = document.getElementById('nomeInput').value.trim();
+    const nomeErr = document.getElementById('nomeError');
+    if (!nome) { nomeErr.classList.add('show'); valid = false; }
+    else nomeErr.classList.remove('show');
+
+    const q2 = form.querySelector('[name="formato_jantar"]:checked');
+    const q2Err = document.getElementById('q2Error');
+    if (!q2) { q2Err.classList.add('show'); valid = false; }
+    else q2Err.classList.remove('show');
+
+    const q3 = form.querySelector('[name="local_jantar"]:checked');
+    const q3Err = document.getElementById('q3Error');
+    if (!q3) { q3Err.classList.add('show'); valid = false; }
+    else q3Err.classList.remove('show');
+
+    const q4 = form.querySelector('[name="cerimonia_formatura"]:checked');
+    const q4Err = document.getElementById('q4Error');
+    if (!q4) { q4Err.classList.add('show'); valid = false; }
+    else q4Err.classList.remove('show');
+
+    if (!valid) return;
+
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = 'A enviar...';
+    btn.disabled = true;
+
+    try {
+      const data = new FormData(form);
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (res.ok) {
+        document.getElementById('successOverlay').classList.add('show');
+      } else {
+        throw new Error('Erro no envio');
+      }
+    } catch {
+      btn.disabled = false;
+      btn.innerHTML = '<span>Tentar novamente</span><span>⚠️</span>';
+    }
+  });
+
+  // Live clear errors
+  document.getElementById('nomeInput').addEventListener('input', () => {
+    document.getElementById('nomeError').classList.remove('show');
+  });
+  ['formato_jantar','local_jantar','cerimonia_formatura'].forEach((name, i) => {
+    document.querySelectorAll(`[name="${name}"]`).forEach(r => {
+      r.addEventListener('change', () => {
+        document.getElementById(`q${i+2}Error`).classList.remove('show');
+      });
+    });
+  });
+</script>
+</body>
+</html>
